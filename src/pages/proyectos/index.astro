@@ -253,17 +253,33 @@ const projects = await getCollection('proyectos');
       </header>
 
       <div class="projects-grid">
-        {projects.map((project) => (
-          <a href={`/proyectos/${project.slug}`} class="project-card">
-            <h2>{project.data.title}</h2>
-            <p class="project-description">{project.data.description}</p>
-            <div class="tech-tags">
-              {project.data.tech.map((tech: string) => (
-                <span class="tech-tag">{tech}</span>
-              ))}
-            </div>
-          </a>
-        ))}
+        {projects.map((project) => {
+          let titleKey = '';
+          let descKey = '';
+          
+          if (project.slug === 'football-ticket-system') {
+            titleKey = 'footballTicketTitle';
+            descKey = 'footballTicketDesc';
+          } else if (project.slug === 'parking-management') {
+            titleKey = 'parkingManagementTitle';
+            descKey = 'parkingManagementDesc';
+          } else if (project.slug === 'ejemplo') {
+            titleKey = 'portfolioTitle';
+            descKey = 'portfolioDesc';
+          }
+          
+          return (
+            <a href={`/proyectos/${project.slug}`} class="project-card">
+              <h2 data-i18n={titleKey}>{project.data.title}</h2>
+              <p class="project-description" data-i18n={descKey}>{project.data.description}</p>
+              <div class="tech-tags">
+                {project.data.tech.map((tech: string) => (
+                  <span class="tech-tag">{tech}</span>
+                ))}
+              </div>
+            </a>
+          )
+        })}
       </div>
 
       <div style="text-align: center;">

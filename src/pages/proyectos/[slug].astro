@@ -308,8 +308,8 @@ const { Content } = await project.render();
     </div>
     <div class="container">
       <header>
-        <h1>{project.data.title}</h1>
-        <p class="description">{project.data.description}</p>
+        <h1 data-i18n={project.slug === 'football-ticket-system' ? 'footballTicketTitle' : project.slug === 'parking-management' ? 'parkingManagementTitle' : 'portfolioTitle'}>{project.data.title}</h1>
+        <p class="description" data-i18n={project.slug === 'football-ticket-system' ? 'footballTicketDesc' : project.slug === 'parking-management' ? 'parkingManagementDesc' : 'portfolioDesc'}>{project.data.description}</p>
         <div class="tech-tags">
           {project.data.tech.map((tech: string) => (
             <span class="tech-tag">{tech}</span>
