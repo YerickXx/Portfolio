@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { translations } from '../../i18n';
 
 export const prerender = true;
 
@@ -87,6 +88,43 @@ const { Content } = await project.render();
         max-width: 900px;
         width: 100%;
         padding: 2rem;
+      }
+
+      .language-selector {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        z-index: 100;
+        display: flex;
+        gap: 0.5rem;
+        background: rgba(102, 126, 234, 0.1);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 50px;
+        padding: 0.5rem;
+      }
+
+      .lang-btn {
+        padding: 0.5rem 1rem;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .lang-btn:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .lang-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
       }
 
       header {
@@ -264,6 +302,10 @@ const { Content } = await project.render();
     </style>
   </head>
   <body>
+    <div class="language-selector">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
     <div class="container">
       <header>
         <h1>{project.data.title}</h1>
@@ -280,9 +322,49 @@ const { Content } = await project.render();
       </div>
 
       <div style="text-align: center;">
-        <a href="/proyectos" class="back-link">← Volver a Proyectos</a>
+        <a href="/proyectos" class="back-link" data-i18n="backToProjects">← Volver a Proyectos</a>
       </div>
     </div>
+
+    <script>
+      import { translations } from '../../i18n';
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      let currentLanguage = localStorage.getItem('language') || 'es';
+
+      function setLanguage(lang) {
+        currentLanguage = lang;
+        localStorage.setItem('language', lang);
+        
+        // Actualizar botones
+        langButtons.forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.lang === lang) {
+            btn.classList.add('active');
+          }
+        });
+
+        // Traducir contenido
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(element => {
+          const key = element.dataset.i18n;
+          const translatedText = translations[lang][key];
+          if (translatedText) {
+            element.textContent = translatedText;
+          }
+        });
+      }
+
+      // Establecer idioma inicial
+      setLanguage(currentLanguage);
+
+      // Event listeners
+      langButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.dataset.lang);
+        });
+      });
+    </script>
   </body>
 </html>
 

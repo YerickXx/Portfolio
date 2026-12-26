@@ -22,7 +22,9 @@ export const translations = {
     availability: "Disponibilidad",
     availabilityDesc: "Puedo responder a tus mensajes dentro de 24-48 horas. Estoy abierto a discutir nuevas ideas y propuestas.",
     expertise: "Expertise",
-    expertiseDesc: "Desarrollo backend, diseño de APIs REST, bases de datos, arquitectura de software y mejores prácticas en programación."
+    expertiseDesc: "Desarrollo backend, diseño de APIs REST, bases de datos, arquitectura de software y mejores prácticas en programación.",
+    projectsTitle: "Proyectos",
+    backToProjects: "← Volver a Proyectos"
   },
   en: {
     name: "Yerick Abarca Nunez",
@@ -47,6 +49,8 @@ export const translations = {
     availability: "Availability",
     availabilityDesc: "I can respond to your messages within 24-48 hours. I'm open to discussing new ideas and proposals.",
     expertise: "Expertise",
-    expertiseDesc: "Backend development, REST API design, databases, software architecture and programming best practices."
+    expertiseDesc: "Backend development, REST API design, databases, software architecture and programming best practices.",
+    projectsTitle: "Projects",
+    backToProjects: "← Back to Projects"
   }
 };
