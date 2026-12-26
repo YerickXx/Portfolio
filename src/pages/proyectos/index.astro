@@ -1,0 +1,233 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = await getCollection('proyectos');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Proyectos - Yerick Abarca Nunez" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Proyectos - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #0a0a0f;
+        min-height: 100vh;
+        font-family: 'Outfit', sans-serif;
+        color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 50% 0%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(40px);
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1000px;
+        width: 100%;
+        padding: 2rem;
+        margin: 0 auto;
+        min-height: 100vh;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 4rem;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -2px;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .project-card {
+        background: rgba(102, 126, 234, 0.08);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .project-card:hover {
+        background: rgba(102, 126, 234, 0.12);
+        border-color: rgba(102, 126, 234, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      }
+
+      .project-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: #9370db;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .project-description {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 1.5rem;
+        line-height: 1.6;
+        flex-grow: 1;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: auto;
+      }
+
+      .tech-tag {
+        background: rgba(147, 112, 219, 0.2);
+        border: 1px solid rgba(147, 112, 219, 0.5);
+        color: #9370db;
+        padding: 0.35rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.875rem 2rem;
+        background: rgba(102, 126, 234, 0.1);
+        border: 2px solid rgba(102, 126, 234, 0.6);
+        color: rgba(255, 255, 255, 0.95);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-family: 'Space Grotesk', sans-serif;
+        transition: all 0.3s ease;
+      }
+
+      .back-link:hover {
+        border-color: rgba(102, 126, 234, 1);
+        background: rgba(102, 126, 234, 0.2);
+        box-shadow: 0 0 25px rgba(102, 126, 234, 0.4);
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .project-card {
+          padding: 1.5rem;
+        }
+
+        .project-card h2 {
+          font-size: 1.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Proyectos</h1>
+      </header>
+
+      <div class="projects-grid">
+        {projects.map((project) => (
+          <a href={`/proyectos/${project.slug}`} class="project-card">
+            <h2>{project.data.title}</h2>
+            <p class="project-description">{project.data.description}</p>
+            <div class="tech-tags">
+              {project.data.tech.map((tech: string) => (
+                <span class="tech-tag">{tech}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div style="text-align: center;">
+        <a href="/" class="back-link">← Volver</a>
+      </div>
+    </div>
+  </body>
+</html>
