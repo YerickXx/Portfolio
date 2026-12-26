@@ -1,0 +1,425 @@
+---
+import { SITE_TITLE } from '../consts';
+import TechStack from '../components/TechStack.astro';
+import { translations } from '../i18n';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Mi portafolio - Desarrollador Full Stack" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{SITE_TITLE}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #0a0a0f;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Outfit', sans-serif;
+        color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 50% 0%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(40px);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        width: 100%;
+        padding: 2rem;
+        text-align: center;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      .language-selector {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        z-index: 100;
+        display: flex;
+        gap: 0.5rem;
+        background: rgba(102, 126, 234, 0.1);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 50px;
+        padding: 0.5rem;
+      }
+
+      .lang-btn {
+        padding: 0.5rem 1rem;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .lang-btn:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .lang-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .subtitle {
+        font-size: 1.4rem;
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: 0.5rem;
+        animation: slideInRight 0.8s ease-out 0.1s both;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .subsubtitle {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 2rem;
+        animation: fadeIn 0.8s ease-out 0.15s both;
+        font-weight: 400;
+        letter-spacing: 0.3px;
+      }
+
+      h1 {
+        font-size: 4rem;
+        font-weight: 900;
+        margin-bottom: 1rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -2px;
+        animation: slideInLeft 0.8s ease-out;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+        font-size: 1.4rem;
+        color: rgba(255, 255, 255, 0.75);
+        margin-bottom: 0.5rem;
+        animation: slideInRight 0.8s ease-out 0.1s both;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      .description {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 3rem;
+        line-height: 1.8;
+        animation: fadeIn 0.8s ease-out 0.2s both;
+        font-weight: 300;
+      }
+
+      .section-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.8);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin: 3rem 0 2rem;
+        animation: fadeIn 0.8s ease-out 0.3s both;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .experience-item {
+        background: rgba(102, 126, 234, 0.08);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: left;
+        transition: all 0.3s ease;
+        animation: fadeIn 0.8s ease-out 0.35s both;
+      }
+
+      .experience-item:hover {
+        background: rgba(102, 126, 234, 0.12);
+        border-color: rgba(102, 126, 234, 0.4);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      }
+
+      .experience-company {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #9370db;
+        margin-bottom: 0.5rem;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .experience-role {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .experience-duration {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 1rem;
+      }
+
+      .experience-description {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+
+      .tech-label {
+        display: inline-block;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        margin-bottom: 1.5rem;
+        animation: fadeIn 0.8s ease-out 0.4s both;
+        font-weight: 600;
+      }
+
+      .cta-container {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 3rem;
+        animation: fadeIn 0.8s ease-out 0.5s both;
+      }
+
+      .cta-button {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+        border: 2px solid;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .cta-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-color: transparent;
+        color: white;
+      }
+
+      .cta-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+      }
+
+      .cta-secondary {
+        background: rgba(102, 126, 234, 0.1);
+        border-color: rgba(102, 126, 234, 0.6);
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      .cta-secondary:hover {
+        border-color: rgba(102, 126, 234, 1);
+        background: rgba(102, 126, 234, 0.2);
+        box-shadow: 0 0 25px rgba(102, 126, 234, 0.4);
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .subtitle {
+          font-size: 1.1rem;
+        }
+
+        .description {
+          font-size: 0.95rem;
+        }
+
+        .cta-container {
+          flex-direction: column;
+          gap: 0.75rem;
+        }
+
+        .cta-button {
+          width: 100%;
+        }
+
+        .section-title {
+          font-size: 1.1rem;
+        }
+
+        .experience-item {
+          padding: 1.5rem;
+        }
+
+        .experience-company {
+          font-size: 1.05rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="language-selector">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+
+    <main>
+      <h1 data-i18n="name">Yerick Abarca Nunez</h1>
+      <p class="subtitle" data-i18n="role">Desarrollador Backend</p>
+      <p class="subsubtitle" data-i18n="subtitle">Estudiante de Ingeniería Informática, con experiencia en desarrollo backend</p>
+      <p class="description" data-i18n="description">
+        Especializado en crear soluciones escalables con tecnologías modernas.
+      </p>
+
+      <h2 class="section-title" data-i18n="experience">Experiencia</h2>
+      <div class="experience-item">
+        <div class="experience-company" data-i18n="experienceCompany">Tellphex</div>
+        <div class="experience-role" data-i18n="experienceRole">Desarrollador de Software</div>
+        <div class="experience-duration" data-i18n="experienceDuration">3 meses</div>
+        <div class="experience-description" data-i18n="experienceDescription">
+          Participé en el desarrollo y mantenimiento de soluciones de software, colaborando con el equipo en la implementación de características y mejoras del sistema.
+        </div>
+      </div>
+
+      <p class="tech-label" data-i18n="technologies">Tecnologías</p>
+      <TechStack />
+
+      <div class="cta-container">
+        <a href="#proyectos" class="cta-button cta-primary" data-i18n="viewProjects">Ver Proyectos</a>
+        <a href="/contacto" class="cta-button cta-secondary" data-i18n="contact">Contacto</a>
+      </div>
+    </main>
+
+    <script>
+      import { translations } from '../i18n';
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      let currentLanguage = localStorage.getItem('language') || 'es';
+
+      function setLanguage(lang) {
+        currentLanguage = lang;
+        localStorage.setItem('language', lang);
+        
+        // Actualizar botones
+        langButtons.forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.lang === lang) {
+            btn.classList.add('active');
+          }
+        });
+
+        // Traducir contenido
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(element => {
+          const key = element.dataset.i18n;
+          const translatedText = translations[lang][key];
+          if (translatedText) {
+            element.textContent = translatedText;
+          }
+        });
+      }
+
+      // Establecer idioma inicial
+      setLanguage(currentLanguage);
+
+      // Event listeners
+      langButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.dataset.lang);
+        });
+      });
+    </script>

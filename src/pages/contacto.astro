@@ -1,0 +1,391 @@
+---
+import { SITE_TITLE } from '../consts';
+import { translations } from '../i18n';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Contacto - Yerick Abarca Nunez" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Contacto - {SITE_TITLE}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #0a0a0f;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Outfit', sans-serif;
+        color: rgba(255, 255, 255, 0.95);
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: 
+          radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 50% 0%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::after {
+        content: '';
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 500px;
+        height: 500px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(40px);
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        width: 100%;
+        padding: 2rem;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 4rem;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      h1 {
+        font-size: 3rem;
+        font-weight: 900;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -2px;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 300;
+      }
+
+      .contact-content {
+        display: grid;
+        gap: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .contact-item {
+        background: rgba(102, 126, 234, 0.08);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        border-radius: 20px;
+        padding: 2.5rem;
+        transition: all 0.3s ease;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      .contact-item:hover {
+        background: rgba(102, 126, 234, 0.12);
+        border-color: rgba(102, 126, 234, 0.4);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      }
+
+      .contact-item h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #9370db;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .contact-item-link {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+        height: 100%;
+      }
+
+      .contact-item-content {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      .contact-item-text {
+        font-size: 1.3rem;
+        color: #9370db;
+        word-break: break-all;
+      }
+
+      .icon {
+        font-size: 1.5rem;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 0.875rem 2rem;
+        background: rgba(102, 126, 234, 0.1);
+        border: 2px solid rgba(102, 126, 234, 0.6);
+        color: rgba(255, 255, 255, 0.95);
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-family: 'Space Grotesk', sans-serif;
+        transition: all 0.3s ease;
+      }
+
+      .back-link:hover {
+        border-color: rgba(102, 126, 234, 1);
+        background: rgba(102, 126, 234, 0.2);
+        box-shadow: 0 0 25px rgba(102, 126, 234, 0.4);
+      }
+
+      .language-selector {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        z-index: 100;
+        display: flex;
+        gap: 0.5rem;
+        background: rgba(102, 126, 234, 0.1);
+        border: 1px solid rgba(102, 126, 234, 0.3);
+        border-radius: 50px;
+        padding: 0.5rem;
+      }
+
+      .lang-btn {
+        padding: 0.5rem 1rem;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.6);
+        cursor: pointer;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .lang-btn:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .lang-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+
+      .info-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 3rem 0;
+      }
+
+      .info-card {
+        background: rgba(102, 126, 234, 0.08);
+        border: 1px solid rgba(102, 126, 234, 0.2);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: all 0.3s ease;
+      }
+
+      .info-card:hover {
+        background: rgba(102, 126, 234, 0.12);
+        border-color: rgba(102, 126, 234, 0.4);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+      }
+
+      .info-card h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #9370db;
+        margin-bottom: 1rem;
+        font-family: 'Space Grotesk', sans-serif;
+      }
+
+      .info-card p {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .subtitle {
+          font-size: 1rem;
+        }
+
+        .contact-item {
+          padding: 1.5rem;
+        }
+
+        .contact-item h2 {
+          font-size: 1.1rem;
+        }
+
+        .contact-item a {
+          font-size: 1rem;
+        }
+
+        .info-section {
+          grid-template-columns: 1fr;
+        }
+
+        .info-card {
+          padding: 1.5rem;
+        }
+
+        .info-card h3 {
+          font-size: 1rem;
+        }
+
+        .info-card p {
+          font-size: 0.9rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="language-selector">
+      <button class="lang-btn active" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <div class="container">
+      <header>
+        <h1 data-i18n="contactTitle">Contacto</h1>
+        <p class="subtitle" data-i18n="contactSubtitle">¡Conectemos! Aquí puedes encontrarme</p>
+      </header>
+
+      <div class="contact-content">
+        <a href="mailto:yerickabarca@gmail.com" class="contact-item contact-item-link">
+          <div class="contact-item-content">
+            <h2 data-i18n="contactEmail">Correo Electrónico</h2>
+            <div class="contact-item-text">yerickabarca@gmail.com</div>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/yerick-abarca-nu%C3%B1ez-625b72331/" target="_blank" rel="noopener noreferrer" class="contact-item contact-item-link">
+          <div class="contact-item-content">
+            <h2 data-i18n="contactLinkedIn">LinkedIn</h2>
+            <div class="contact-item-text">Yerick Abarca Nunez</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="info-section">
+        <div class="info-card">
+          <h3 data-i18n="whyContact">Por qué contactarme</h3>
+          <p data-i18n="whyContactDesc">Estoy disponible para colaboraciones, proyectos interesantes y oportunidades de aprendizaje. Me encanta trabajar en soluciones backend escalables y contribuir a equipos dinámicos.</p>
+        </div>
+
+        <div class="info-card">
+          <h3 data-i18n="expertise">Expertise</h3>
+          <p data-i18n="expertiseDesc">Desarrollo backend, bases de datos, arquitectura de software y buenas prácticas en programación.</p>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <a href="/" class="back-link" data-i18n="backButton">← Volver</a>
+      </div>
+    </div>
+
+    <script>
+      import { translations } from '../i18n';
+
+      const langButtons = document.querySelectorAll('.lang-btn');
+      let currentLanguage = localStorage.getItem('language') || 'es';
+
+      function setLanguage(lang) {
+        currentLanguage = lang;
+        localStorage.setItem('language', lang);
+        
+        // Actualizar botones
+        langButtons.forEach(btn => {
+          btn.classList.remove('active');
+          if (btn.dataset.lang === lang) {
+            btn.classList.add('active');
+          }
+        });
+
+        // Traducir contenido
+        const elements = document.querySelectorAll('[data-i18n]');
+        elements.forEach(element => {
+          const key = element.dataset.i18n;
+          const translatedText = translations[lang][key];
+          if (translatedText) {
+            element.textContent = translatedText;
+          }
+        });
+      }
+
+      // Establecer idioma inicial
+      setLanguage(currentLanguage);
+
+      // Event listeners
+      langButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          setLanguage(btn.dataset.lang);
+        });
+      });
+    </script>
+  </body>
+</html>

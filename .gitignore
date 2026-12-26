@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+.pnp
+.pnp.js
+
+# Production
+/build
+/dist
+/out
+
+# Astro
+.astro/
+dist/
+
+# Misc
+.DS_Store
+.env
+.env.local
+.env.*.local
+*.log
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+*.sublime-project
+*.sublime-workspace
+
+# OS
+Thumbs.db
+.DS_Store

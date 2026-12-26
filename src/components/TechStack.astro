@@ -1,0 +1,108 @@
+---
+// Componente para mostrar las tecnologías
+interface Tech {
+  name: string;
+  color: string;
+  logo: string;
+}
+
+const technologies: Tech[] = [
+  { name: 'TypeScript', color: '#3178C6', logo: 'TS' },
+  { name: 'Postgres', color: '#336791', logo: 'PG' },
+  { name: 'SQL Server', color: '#CC2927', logo: 'SS' },
+  { name: 'MySQL', color: '#005C84', logo: 'MY' },
+  { name: 'Java', color: '#007396', logo: 'JV' },
+  { name: 'NestJs', color: '#E0234E', logo: 'NJ' },
+  { name: 'Docker', color: '#2496ED', logo: 'DK' },
+  { name: 'AI', color: '#9966FF', logo: 'AI' },
+];
+---
+
+<div class="tech-stack">
+  {technologies.map((tech) => (
+    <div class="tech-item" data-color={tech.color} title={tech.name}>
+      <div class="tech-logo">{tech.logo}</div>
+      <span class="tech-name">{tech.name}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .tech-stack {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .tech-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .tech-logo {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+  }
+
+  .tech-name {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.3s ease;
+  }
+
+  .tech-item:hover .tech-logo {
+    background: var(--color);
+    border-color: var(--color);
+    color: white;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3),
+                0 0 40px var(--color);
+    transform: scale(1.1) translateY(-5px);
+  }
+
+  .tech-item:hover .tech-name {
+    color: var(--color);
+  }
+
+  @media (max-width: 768px) {
+    .tech-stack {
+      gap: 1rem;
+    }
+
+    .tech-logo {
+      width: 3rem;
+      height: 3rem;
+      font-size: 0.8rem;
+    }
+
+    .tech-name {
+      font-size: 0.65rem;
+    }
+  }
+</style>
+
+<script>
+  // Asignar variable CSS dinámicamente
+  const techItems = document.querySelectorAll('.tech-item');
+  techItems.forEach((item) => {
+    const color = item.getAttribute('data-color');
+    (item as HTMLElement).style.setProperty('--color', color);
+  });
+</script>

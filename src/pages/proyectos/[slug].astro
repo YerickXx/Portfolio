@@ -1,0 +1,27 @@
+export const prerender = true;
+
+export async function getStaticPaths() {
+  return [
+    // Aquí irán los proyectos dinámicos
+  ];
+}
+
+interface Props {
+  slug: string;
+}
+
+const { slug } = Astro.params;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Proyecto: {slug}</title>
+  </head>
+  <body>
+    <h1>Proyecto: {slug}</h1>
+    <p>Detalles del proyecto aquí...</p>
+  </body>
+</html>
