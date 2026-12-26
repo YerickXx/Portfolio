@@ -69,7 +69,24 @@ export const translations = {
     pmLearning4: "Aplicación práctica de principios SOLID",
     pmLearning5: "Persistencia de datos sin bases de datos relacional",
     pmRepo: "Repositorio",
-    pmRepoText: "Ver código en GitHub"
+    pmRepoText: "Ver código en GitHub",
+    // Portfolio Project
+    portfolioAbout: "Acerca del Proyecto",
+    portfolioAboutText: "Este proyecto **WEB** está destinado a ir mostrando mi trabajo, experiencia y habilidades como desarrollador backend. Es mi carta de presentación profesional en línea.",
+    portfolioStatus: "Estado del Proyecto",
+    portfolioStatusText: "⚠️ **En desarrollo** - El proyecto aún **no está finalizado al 100%**. Faltan agregar ciertas cosas y mejoras que se irán implementando progresivamente.",
+    portfolioFeatures: "Características Implementadas",
+    portfolioFeature1: "🌍 **Sitio multiidioma** - Soporte para español e inglés",
+    portfolioFeature2: "👨‍💼 **Sección de experiencia** - Muestra mi pasantía en Tellphex",
+    portfolioFeature3: "🛠️ **Tecnologías** - Listado de tecnologías que domino",
+    portfolioFeature4: "📧 **Contacto interactivo** - Enlaces directos a correo y LinkedIn",
+    portfolioFeature5: "🎨 **Diseño moderno** - Interfaz limpia con gradientes y animaciones",
+    portfolioFeature6: "📱 **Responsive** - Se adapta a dispositivos móviles",
+    portfolioFuture: "Próximas Mejoras",
+    portfolioFuture1: "Agregar más proyectos completados",
+    portfolioFuture2: "Mejorar la galería de trabajos",
+    portfolioFuture3: "Optimizar rendimiento",
+    portfolioFuture4: "Agregar blog de artículos técnicos"
   },
   en: {
     name: "Yerick Abarca Nunez",
@@ -141,6 +158,23 @@ export const translations = {
     pmLearning4: "Practical application of SOLID principles",
     pmLearning5: "Data persistence without relational database",
     pmRepo: "Repository",
-    pmRepoText: "View code on GitHub"
+    pmRepoText: "View code on GitHub",
+    // Portfolio Project
+    portfolioAbout: "About the Project",
+    portfolioAboutText: "This **WEB** project is designed to showcase my work, experience and skills as a backend developer. It is my professional online resume.",
+    portfolioStatus: "Project Status",
+    portfolioStatusText: "⚠️ **Under development** - The project is still **not 100% finished**. There are certain things and improvements to be added progressively.",
+    portfolioFeatures: "Implemented Features",
+    portfolioFeature1: "🌍 **Multilingual site** - Support for Spanish and English",
+    portfolioFeature2: "👨‍💼 **Experience section** - Shows my internship at Tellphex",
+    portfolioFeature3: "🛠️ **Technologies** - List of technologies I master",
+    portfolioFeature4: "📧 **Interactive contact** - Direct links to email and LinkedIn",
+    portfolioFeature5: "🎨 **Modern design** - Clean interface with gradients and animations",
+    portfolioFeature6: "📱 **Responsive** - Adapts to mobile devices",
+    portfolioFuture: "Future Improvements",
+    portfolioFuture1: "Add more completed projects",
+    portfolioFuture2: "Improve work gallery",
+    portfolioFuture3: "Optimize performance",
+    portfolioFuture4: "Add technical articles blog"
   }
 };
