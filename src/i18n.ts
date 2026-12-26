@@ -1,7 +1,7 @@
 export const translations = {
   es: {
     name: "Yerick Abarca Nunez",
-    role: "Desarrollador Backend",
+    role: "Desarrollador Backend - Pasantía",
     subtitle: "Estudiante de Ingeniería Informática, con experiencia en desarrollo backend",
     description: "Especializado en crear soluciones escalables con tecnologías modernas.",
     experience: "Experiencia",
@@ -74,7 +74,7 @@ export const translations = {
     portfolioAbout: "Acerca del Proyecto",
     portfolioAboutText: "Este proyecto **WEB** está destinado a ir mostrando mi trabajo, experiencia y habilidades como desarrollador backend. Es mi carta de presentación profesional en línea.",
     portfolioStatus: "Estado del Proyecto",
-    portfolioStatusText: "⚠️ **En desarrollo** - El proyecto aún **no está finalizado al 100%**. Faltan agregar ciertas cosas y mejoras que se irán implementando progresivamente.",
+    portfolioStatusText: "**En desarrollo** - El proyecto aún **no está finalizado al 100%**. Faltan agregar ciertas cosas y mejoras que se irán implementando progresivamente.",
     portfolioFeatures: "Características Implementadas",
     portfolioFeature1: "**Sitio multiidioma** - Soporte para español e inglés",
     portfolioFeature2: "**Sección de experiencia** - Muestra mi pasantía en Tellphex",
@@ -90,7 +90,7 @@ export const translations = {
   },
   en: {
     name: "Yerick Abarca Nunez",
-    role: "Backend Developer",
+    role: "Backend Developer - Internship",
     subtitle: "Computer Science Student, with backend development experience",
     description: "Specialized in creating scalable solutions with modern technologies.",
     experience: "Experience",
