@@ -12,7 +12,7 @@ link: "https://www.linkedin.com/in/yerick-abarca-nu%C3%B1ez-625b72331/details/pr
 
 ## <span data-i18n="ftFeatures">Características Principales</span>
 
-### <span data-i18n="ftFeaturesTitle">🔧 Funcionalidades del Sistema</span>
+### <span data-i18n="ftFeaturesTitle">Funcionalidades del Sistema</span>
 
 - <span data-i18n="ftFeature1">**Comunicación TCP con multithreading** - El servidor maneja múltiples conexiones de clientes concurrentes en tiempo real</span>
 - <span data-i18n="ftFeature2">**Módulo Cliente** - Permite a los clientes comprar entradas y ver su historial de compras</span>

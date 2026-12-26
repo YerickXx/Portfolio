@@ -12,7 +12,7 @@ Migración completa de un sistema de estacionamiento basado en consola hacia una
 
 ## <span data-i18n="pmFeatures">Características Principales</span>
 
-### <span data-i18n="pmFeaturesTitle">🚗 Funcionalidades del Sistema</span>
+### <span data-i18n="pmFeaturesTitle">Funcionalidades del Sistema</span>
 
 - <span data-i18n="pmFeature1">**Control de Entrada/Salida de Vehículos** - Registro en tiempo real de vehículos</span>
 - <span data-i18n="pmFeature2">**Cálculo Dinámico de Tarifas** - Basado en tipo de servicio (horario o diario)</span>
